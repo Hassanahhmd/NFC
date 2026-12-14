@@ -1,347 +1,461 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hassan Ahmed - Digital Card</title>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/qrious"></script>
-    <style>
-        /* General Styles */
-        body {
-            font-family: 'Arial', sans-serif;
-            background: #f8f9fa;
-            margin: 0;
-            padding: 0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            transition: background 0.3s ease, color 0.3s ease;
-        }
-        .card {
-            width: 90%;
-            max-width: 400px;
-            background: white;
-            border-radius: 15px;
-            padding: 25px;
-            text-align: center;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-            animation: fadeInUp 1s ease-out forwards;
-        }
-        @keyframes fadeInUp {
-            from {
-                transform: translateY(30px);
-                opacity: 0;
-            }
-            to {
-                transform: translateY(0);
-                opacity: 1;
-            }
-        }
-        .profile-img {
-            width: 120px;
-            height: 120px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 3px solid black;
-            transition: transform 0.3s ease;
-        }
-        .profile-img:hover {
-            transform: scale(1.1);
-        }
-        
-        /* Responsive Styling */
-        @media screen and (max-width: 768px) {
-            .profile-img {
-                display: block;
-                margin: 200px auto 0 auto; /* Added margin on top for mobile */
-                max-width: 100%;
-                aspect-ratio: 1 / 1;
-            }
-        }
-        h2, .title {
-            transition: color 0.3s ease;
-        }
-        .title {
-            font-size: 14px;
-            color: #777;
-        }
-        /* Contact Buttons */
-        .buttons {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            margin: 15px 0;
-        }
-        .button {
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            background: black;
-            color: white;
-            text-decoration: none;
-            font-size: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: 0.3s ease;
-            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
-        }
-        .button:hover {
-            background: #444;
-            transform: scale(1.1);
-        }
-        /* Save Contact */
-        .save-contact {
-            display: block;
-            width: 100%;
-            background: black;
-            color: white;
-            padding: 12px;
-            margin: 15px 0;
-            border-radius: 25px;
-            font-size: 16px;
-            text-decoration: none;
-            transition: 0.3s ease;
-        }
-        .save-contact:hover {
-            background: #222;
-        }
-        /* Social Links */
-        .socials {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            margin: 20px 0;
-        }
-        .socials a img {
-            width: 40px;
-            height: 40px;
-            transition: transform 0.3s ease;
-        }
-        .socials a img:hover {
-            transform: scale(1.2);
-        }
-        /* Instapay Section */
-        .instapay {
-            background: #eee;
-            padding: 12px;
-            border-radius: 10px;
-            margin-top: 20px;
-            text-align: center;
-        }
-        .instapay a {
-            text-decoration: none;
-            color: #000;
-            font-weight: bold;
-            transition: 0.3s ease;
-        }
-        .instapay a:hover {
-            color: #007aff;
-        }
-        /* QR Code */
-        .qr-container {
-            margin-top: 20px;
-            display: flex;
-            justify-content: center;
-            position: relative; /* Added to ensure proper positioning */
-        }
-        #qr-code {
-            border: 10px solid white;
-            border-radius: 15px;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-            width: 150px; /* Set a fixed width */
-            height: 150px; /* Set a fixed height */
-        }
-        /* Live Clock */
-        #clock {
-            font-size: 16px;
-            margin-bottom: 10px;
-        }
-        /* Dark Mode Toggle Switch */
-        .switch {
-            position: relative;
-            display: inline-block;
-            width: 60px;
-            height: 34px;
-            margin-top: 20px;
-        }
-        .switch input {
-            opacity: 0;
-            width: 0;
-            height: 0;
-        }
-        .slider {
-            position: absolute;
-            cursor: pointer;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-color: #ccc;
-            transition: 0.4s;
-            border-radius: 34px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 8px;
-        }
-        .icons {
-            display: flex;
-            width: 100%;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .light-icon, .dark-icon {
-            font-size: 18px;
-            transition: opacity 0.3s, transform 0.4s;
-        }
-        .light-icon {
-            opacity: 1;
-            transform: translateX(0);
-        }
-        .dark-icon {
-            opacity: 0;
-            transform: translateX(20px);
-        }
-        input:checked + .slider .light-icon {
-            opacity: 0;
-            transform: translateX(-20px);
-        }
-        input:checked + .slider .dark-icon {
-            opacity: 1;
-            transform: translateX(0);
-        }
-        input:checked + .slider {
-            background-color: #2196F3;
-        }
-        /* Light Mode */
-        .light-mode {
-            background-color: #f0f0f0;
-            color: #000;
-        }
-        .light-mode .card {
-            background: white;
-            color: #000;
-        }
-        .light-mode .title {
-            color: #777;
-        }
-        .light-mode .save-contact {
-            background: black;
-            color: white;
-        }
-        .light-mode .button {
-            background: black;
-            color: white;
-        }
-        /* Dark Mode */
-        .dark-mode {
-            background-color: #333;
-            color: white;
-        }
-        .dark-mode .card {
-            background: #444;
-            color: white;
-        }
-        .dark-mode .title {
-            color: #aaa;
-        }
-        .dark-mode .save-contact {
-            background: white;
-            color: black;
-        }
-        .dark-mode .button {
-            background: white;
-            color: black;
-        }
-        .dark-mode .button:hover {
-            background: #ddd;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hassan Lasheen — Architect &amp; Interior Designer</title>
+<meta name="description" content="Hassan Lasheen, architect and interior designer in Cairo and Riyadh. Design and fit-out for apartments, villas and shops, plus Design Scape Library for SketchUp and 3ds Max.">
+<meta name="theme-color" content="#f4ecdc">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Hassan Lasheen — Architect &amp; Interior Designer">
+<meta property="og:description" content="Cairo · Riyadh. Design and fit-out for apartments, villas and shops.">
+<meta property="og:image" content="https://hassanahhmd.github.io/NFC/your-image.jpg">
+<meta property="og:url" content="https://hassanahhmd.github.io/NFC/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%236f7a3c'/%3E%3Ctext x='32' y='43' font-family='Helvetica,Arial,sans-serif' font-size='28' font-weight='700' fill='%23f4ecdc' text-anchor='middle'%3EHL%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#e0d3b8;
+    --surface:#f4ecdc;
+    --surface2:#fffaf0;
+    --text:#1d1a16;
+    --text2:#4a443b;
+    --olive:#6f7a3c;
+    --olive-deep:#3f4722;
+    --olive-soft:rgba(111,122,60,.10);
+    --terra:#ff8f3a;
+    --terra-deep:#e2701f;
+    --line:rgba(63,71,34,.15);
+    --hero-1:#7c8945;
+    --hero-2:#3f4722;
+    --on-hero:#f4ecdc;
+    --shadow:0 20px 48px rgba(63,71,34,.16);
+    --radius:18px;
+  }
+  html[data-theme="dark"]{
+    --bg:#10140b;
+    --surface:#1e2416;
+    --surface2:#262e1c;
+    --text:#f4ecdc;
+    --text2:#c6bda2;
+    --olive:#8b9a50;
+    --olive-deep:#2a3119;
+    --olive-soft:rgba(139,154,80,.14);
+    --terra:#ff9a4d;
+    --terra-deep:#e2701f;
+    --line:rgba(244,236,220,.16);
+    --hero-1:#4a5527;
+    --hero-2:#232a15;
+    --on-hero:#f4ecdc;
+    --shadow:0 20px 48px rgba(0,0,0,.45);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'IBM Plex Sans Arabic','Almarai',system-ui,-apple-system,'Segoe UI',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.5;
+  }
+  .card{
+    max-width:440px;
+    margin:0 auto;
+    background:var(--surface);
+    min-height:100vh;
+    position:relative;
+    overflow:hidden;
+  }
+  @media (min-width:560px){
+    body{padding:28px 16px}
+    .card{min-height:0;border-radius:26px;box-shadow:var(--shadow);overflow:hidden}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    background:linear-gradient(168deg,var(--hero-1) 0%,var(--hero-2) 78%);
+    padding:20px 22px 0;
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;inset:auto -60px -120px auto;
+    width:280px;height:280px;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,143,58,.22),transparent 65%);
+    pointer-events:none;
+  }
+  .bar{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:2}
+  .mono{
+    font-family:'Almarai',sans-serif;font-weight:800;font-size:16px;letter-spacing:.02em;
+    color:var(--on-hero);border:1.5px solid rgba(244,236,220,.4);
+    width:42px;height:42px;border-radius:13px;display:grid;place-items:center;
+  }
+  .toggles{display:flex;gap:8px}
+  .tgl{
+    -webkit-appearance:none;appearance:none;
+    height:34px;min-width:34px;padding:0 10px;border-radius:999px;
+    background:rgba(244,236,220,.12);border:1px solid rgba(244,236,220,.26);
+    color:var(--on-hero);font-family:inherit;font-size:12.5px;font-weight:600;
+    display:inline-flex;align-items:center;justify-content:center;gap:5px;cursor:pointer;
+    transition:background .2s ease,border-color .2s ease;
+  }
+  .tgl:hover{background:rgba(244,236,220,.2)}
+  .tgl:focus-visible{outline:2px solid var(--terra);outline-offset:2px}
+  .tgl svg{width:15px;height:15px;display:block}
+  .who{position:relative;z-index:2;margin-top:22px}
+  .eyebrow{
+    margin:0;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;
+    color:rgba(244,236,220,.72);font-weight:600;
+  }
+  [dir="rtl"] .eyebrow,[dir="rtl"] .place,[dir="rtl"] .glabel h2{letter-spacing:0}
+  h1{
+    margin:8px 0 6px;font-family:'Almarai',sans-serif;font-weight:800;
+    font-size:33px;line-height:1.06;letter-spacing:-.01em;color:var(--on-hero);
+  }
+  .place{
+    margin:0;font-size:12.5px;letter-spacing:.13em;text-transform:uppercase;
+    color:rgba(244,236,220,.78);font-weight:500;
+  }
+  
+  .status{
+    display:inline-flex;align-items:center;gap:7px;margin-top:14px;
+    background:rgba(244,236,220,.12);border:1px solid rgba(244,236,220,.22);
+    color:var(--on-hero);font-size:12px;font-weight:500;
+    padding:6px 12px;border-radius:999px;
+  }
+  .status i{
+    width:7px;height:7px;border-radius:50%;background:var(--terra);
+    box-shadow:0 0 0 3px rgba(255,143,58,.24);
+  }
+  .arch{
+    position:relative;z-index:1;
+    width:236px;height:296px;margin:20px auto 0;
+    border-radius:118px 118px 0 0;
+    background:var(--surface2);
+    display:flex;align-items:flex-end;justify-content:center;
+    overflow:hidden;
+    box-shadow:0 -14px 40px rgba(0,0,0,.14) inset;
+  }
+  .arch img{width:236px;height:auto;display:block;margin-bottom:-1px}
+  html[data-theme="dark"] .arch{background:#e9ddc6}
+  html[data-theme="dark"] .save{background:#6f7a3c;border-color:#8b9a50;color:#fffaf0}
+
+  /* ---------- actions ---------- */
+  .actions{
+    position:relative;z-index:3;
+    display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;
+    padding:0 18px;margin-top:-26px;
+  }
+  .act{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+    padding:12px 6px 11px;border-radius:15px;text-decoration:none;
+    font-size:12.5px;font-weight:600;font-family:inherit;
+    border:1px solid var(--line);
+    background:var(--surface2);color:var(--text);
+    box-shadow:0 8px 20px rgba(63,71,34,.10);
+    transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+  }
+  .act svg{width:20px;height:20px}
+  .act:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(63,71,34,.16)}
+  .act:focus-visible{outline:2px solid var(--terra);outline-offset:2px}
+  .act.primary{
+    background:var(--terra);border-color:var(--terra-deep);color:#2a1a06;
+    box-shadow:0 10px 22px rgba(226,112,31,.32);
+  }
+  .act.primary:hover{background:#ffa25b}
+
+  /* ---------- intro ---------- */
+  .intro{
+    margin:20px 22px 4px;font-size:14.5px;line-height:1.6;color:var(--text2);
+  }
+  .intro strong{color:var(--text);font-weight:600}
+
+  /* ---------- groups ---------- */
+  .group{padding:20px 18px 0}
+  .group:last-of-type{padding-bottom:4px}
+  .glabel{
+    display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+    margin:0 4px 9px;
+  }
+  .glabel h2{
+    margin:0;font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;
+    color:var(--olive);font-family:'Almarai',sans-serif;
+  }
+  
+  .glabel span{font-size:11px;color:var(--text2);opacity:.75}
+  .note{
+    margin:0 4px 10px;font-size:12.5px;line-height:1.55;color:var(--text2);
+  }
+  .rows{
+    background:var(--surface2);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;
+  }
+  .row{
+    display:flex;align-items:center;gap:12px;
+    padding:13px 14px;text-decoration:none;color:inherit;
+    border-bottom:1px solid var(--line);
+    transition:background .16s ease;
+  }
+  .row:last-child{border-bottom:none}
+  .row:hover{background:var(--olive-soft)}
+  .row:focus-visible{outline:2px solid var(--terra);outline-offset:-2px}
+  .rtext{flex:1;min-width:0}
+  .rtext b{display:block;font-size:14.5px;font-weight:600;line-height:1.35}
+  .rtext small{display:block;font-size:12px;color:var(--text2);line-height:1.4;margin-top:1px;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .arrow{flex:none;color:var(--olive);opacity:.85}
+  .arrow svg{width:16px;height:16px;display:block}
+  [dir="rtl"] .arrow svg{transform:scaleX(-1)}
+  .row.tel .rtext small,.row.mail .rtext small{direction:ltr;text-align:start;unicode-bidi:plaintext}
+
+  /* ---------- save + qr ---------- */
+  .tail{padding:22px 18px 0}
+  .save{
+    display:flex;align-items:center;justify-content:center;gap:9px;
+    width:100%;padding:15px;border-radius:15px;text-decoration:none;
+    background:var(--olive);color:#fdf8ea;font-weight:700;font-size:14.5px;
+    border:1px solid var(--olive-deep);
+    box-shadow:0 10px 22px rgba(63,71,34,.22);
+    transition:background .18s ease,transform .18s ease;
+  }
+  .save:hover{background:#7d8a45;transform:translateY(-1px)}
+  .save:focus-visible{outline:2px solid var(--terra);outline-offset:2px}
+  .save svg{width:18px;height:18px}
+  .qrbox{
+    margin-top:14px;display:flex;align-items:center;gap:14px;
+    background:var(--surface2);border:1px solid var(--line);border-radius:var(--radius);
+    padding:13px 14px;
+  }
+  .qrbox .qr{
+    flex:none;width:82px;height:82px;background:#fffaf0;border-radius:10px;padding:7px;
+    display:grid;place-items:center;
+  }
+  .qrbox .qr svg{width:100%;height:100%;display:block}
+  .qrbox p{margin:0;font-size:12.5px;line-height:1.5;color:var(--text2)}
+  .qrbox b{display:block;color:var(--text);font-size:13.5px;margin-bottom:2px}
+
+  /* ---------- footer ---------- */
+  footer{
+    margin-top:22px;padding:16px 22px 26px;border-top:1px solid var(--line);
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;
+    font-size:11.5px;color:var(--text2);
+  }
+  footer a{color:var(--olive);text-decoration:none;font-weight:600}
+  footer a:hover{text-decoration:underline}
+  .clock{display:inline-flex;align-items:center;gap:6px}
+  .clock i{width:6px;height:6px;border-radius:50%;background:var(--terra)}
+
+  .fade{animation:up .55s cubic-bezier(.22,1,.36,1)}
+  @keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){
+    .fade{animation:none}
+    *{transition:none!important}
+  }
+</style>
 </head>
-<body class="light-mode">
-<div class="card">
-    <img src="your-image.jpg" alt="Hassan Ahmed" class="profile-img">
-    <h2>Hassan Ahmed</h2>
-    <p class="title">Architecture Engineer | Interior Designer</p>
-    <p id="clock"></p>  <!-- Live clock here -->
-    <div class="buttons">
-        <a href="tel:+201096978258" class="button">📞</a>
-        <a href="mailto:Hassan.A.Lasheen@gmail.com" class="button">✉️</a>
+<body>
+<main class="card">
+
+  <header class="hero">
+    <div class="bar">
+      <div class="mono" aria-hidden="true">HL</div>
+      <div class="toggles">
+        <button class="tgl" id="langBtn" type="button" aria-label="Switch to Arabic">ع</button>
+        <button class="tgl" id="themeBtn" type="button" aria-label="Switch to dark mode">
+          <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/></svg>
+        </button>
+      </div>
     </div>
-    <a href="your-vcf-file.vcf" class="save-contact">Save Contact</a>
-    <div class="socials">
-        <a href="https://www.instagram.com/designscape.art"><img src="instagram-icon.png" alt="Instagram"></a>
-        <a href="https://www.linkedin.com/in/hassan--ahmed"><img src="linkedin-icon.png" alt="LinkedIn"></a>
-        <a href="https://www.behance.net/hassan_ahhmd"><img src="behance-icon.png" alt="Behance"></a>
-        <a href="http://wa.me/+201096978258"><img src="whatsapp-icon.png" alt="WhatsApp"></a>
+
+    <div class="who fade">
+      <p class="eyebrow" data-en="Architect &amp; interior designer" data-ar="مهندس معماري ومصمم داخلي">Architect &amp; interior designer</p>
+      <h1 data-en="Hassan Lasheen" data-ar="حسن لاشين">Hassan Lasheen</h1>
+      <p class="place" data-en="Cairo · Riyadh" data-ar="القاهرة · الرياض">Cairo · Riyadh</p>
+      <span class="status"><i></i><span data-en="Open to new projects" data-ar="متاح لمشاريع جديدة">Open to new projects</span></span>
     </div>
-    <div class="instapay">
-        <img src="instapay-logo.png" alt="Instapay" width="100">
-        <p><a href="https://ipn.eg/S/hassan.a.lasheen/instapay/057HGn">Pay via Instapay</a></p>
+
+    <div class="arch fade d1">
+      <img src="portrait-arch.svg" width="236" height="298" alt="Hassan Lasheen">
     </div>
-    <div class="qr-container">
-        <canvas id="qr-code"></canvas>
+  </header>
+
+  <nav class="actions fade d2" aria-label="Contact">
+    <a class="act primary" id="waLink" href="https://wa.me/201096978258?text=Hi%20Hassan%2C%20I%20have%20a%20project.%20Type%3A%20%E2%80%A6%20Location%3A%20%E2%80%A6%20Approximate%20area%3A%20%E2%80%A6%20Approximate%20budget%3A%20%E2%80%A6">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.9-.9L3 20.5l1.6-4.8A8.3 8.3 0 0 1 3.6 11.5a8.4 8.4 0 0 1 9-8.4 8.4 8.4 0 0 1 8.4 8.4z"/></svg>
+      <span data-en="WhatsApp" data-ar="واتساب">WhatsApp</span>
+    </a>
+    <a class="act" href="tel:+201096978258">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5h3l1.6 4-2 1.4a12.5 12.5 0 0 0 5.5 5.5l1.4-2 4 1.6v3a2 2 0 0 1-2.2 2A17 17 0 0 1 3 5.7 2 2 0 0 1 5 3.5z"/></svg>
+      <span data-en="Call" data-ar="اتصال">Call</span>
+    </a>
+    <a class="act" id="mailLink" href="mailto:contact@hassanlasheen.net?subject=New%20project">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7.5 8 5.5 8-5.5"/></svg>
+      <span data-en="Email" data-ar="إيميل">Email</span>
+    </a>
+  </nav>
+
+  <p class="intro fade d3" data-en="Design and fit-out for apartments, villas and shops, from the first line to the keys." data-ar="تصميم وتنفيذ الشقق والفيلات والمحلات، من أول خط لآخر مفتاح.">Design and fit-out for apartments, villas and shops, from the first line to the keys.</p>
+
+  <section class="group">
+    <div class="glabel">
+      <h2 data-en="Work" data-ar="أعمالي">Work</h2>
     </div>
-    <!-- Dark Mode Toggle -->
-    <label class="switch">
-        <input type="checkbox" id="theme-toggle">
-        <span class="slider">
-            <span class="icons">
-                <span class="light-icon">☀️</span>
-                <span class="dark-icon">🌙</span>
-            </span>
-        </span>
-    </label>
-</div>
+    <div class="rows">
+      <a class="row" href="https://hassanlasheen.net/" target="_blank" rel="noopener">
+        <span class="rtext"><b data-en="Portfolio" data-ar="البورتفوليو">Portfolio</b><small><span dir="ltr">hassanlasheen.net</span></small></span>
+        <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+      </a>
+      <a class="row" href="https://hassanahhmd.github.io/Architecture1/en/projects/" target="_blank" rel="noopener">
+        <span class="rtext"><b data-en="Projects &amp; 3D tours" data-ar="المشاريع والجولات">Projects &amp; 3D tours</b><small data-en="Villa tour · cost estimator" data-ar="جولة فيلا · حاسبة تكلفة">Villa tour · cost estimator</small></span>
+        <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+      </a>
+      <a class="row" href="https://www.behance.net/Hassan_ahhmd" target="_blank" rel="noopener">
+        <span class="rtext"><b data-en="Behance" data-ar="بيهانس">Behance</b><small><span dir="ltr">behance.net/Hassan_ahhmd</span></small></span>
+        <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="group">
+    <div class="glabel">
+      <h2 data-en="Design Scape studio" data-ar="استوديو ديزاين سكيب">Design Scape studio</h2>
+    </div>
+    <div class="rows">
+      <a class="row" href="https://www.instagram.com/designscape.art" target="_blank" rel="noopener">
+        <span class="rtext"><b data-en="Instagram" data-ar="إنستجرام">Instagram</b><small><span dir="ltr">@designscape.art</span></small></span>
+        <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+      </a>
+      <a class="row" href="https://www.tiktok.com/@designscape_art" target="_blank" rel="noopener">
+        <span class="rtext"><b data-en="TikTok" data-ar="تيك توك">TikTok</b><small><span dir="ltr">@designscape_art</span></small></span>
+        <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+      </a>
+      <a class="row" href="https://www.youtube.com/@designscape_art" target="_blank" rel="noopener">
+        <span class="rtext"><b data-en="YouTube" data-ar="يوتيوب">YouTube</b><small><span dir="ltr">@designscape_art</span> <span data-en="· architecture lessons" data-ar="· دروس معمارية">· architecture lessons</span></small></span>
+        <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="group">
+    <div class="glabel">
+      <h2 data-en="Design Scape Library" data-ar="مكتبة ديزاين سكيب">Design Scape Library</h2>
+    </div>
+    <p class="note" data-en="Kitchen and wardrobe library for SketchUp and 3ds Max: 114 components, 55 unit types, 7 days free." data-ar="مكتبة مطابخ ودواليب للسكتش أب والثري دي ماكس: 114 عنصر و55 نوع وحدة، وتجربة 7 أيام مجاناً.">Kitchen and wardrobe library for SketchUp and 3ds Max: 114 components, 55 unit types, 7 days free.</p>
+    <div class="rows">
+      <a class="row" href="https://eng-hassan-lasheen.kitchenforge.workers.dev/get" target="_blank" rel="noopener">
+        <span class="rtext"><b data-en="The library" data-ar="المكتبة">The library</b><small data-en="SketchUp &amp; 3ds Max · free trial" data-ar="سكتش أب وثري دي ماكس · تجربة مجانية">SketchUp &amp; 3ds Max · free trial</small></span>
+        <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+      </a>
+      <a class="row" href="https://www.tiktok.com/@archii_scape" target="_blank" rel="noopener">
+        <span class="rtext"><b data-en="Library on TikTok" data-ar="تيك توك المكتبة">Library on TikTok</b><small><span dir="ltr">@archii_scape</span></small></span>
+        <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+      </a>
+      <a class="row" href="https://t.me/designscape_library" target="_blank" rel="noopener">
+        <span class="rtext"><b data-en="Telegram channel" data-ar="قناة تيليجرام">Telegram channel</b><small><span dir="ltr">t.me/designscape_library</span></small></span>
+        <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+      </a>
+    </div>
+  </section>
+
+  <div class="tail">
+    <a class="save" href="your-vcf-file.vcf" download="Hassan-Lasheen.vcf">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v11m0 0 4-4m-4 4-4-4"/><path d="M4 16.5v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+      <span data-en="Save contact" data-ar="احفظ جهة الاتصال">Save contact</span>
+    </a>
+    <div class="qrbox">
+      <div class="qr" aria-hidden="true"><svg style="width:100%;height:100%;display:block" viewBox="0 0 29 29" xmlns="http://www.w3.org/2000/svg"><path shape-rendering="crispEdges" stroke-width="1" stroke="#3f4722" d="M0 0.5h7m4 0h1m2 0h1m4 0h1m2 0h7m-29 1h1m5 0h1m2 0h1m1 0h1m4 0h3m1 0h1m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m2 0h2m3 0h2m1 0h2m3 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h1m4 0h1m3 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m7 0h2m3 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h1m1 0h1m1 0h1m2 0h1m3 0h1m2 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-20 1h3m1 0h1m1 0h3m1 0h2m-21 1h1m2 0h1m1 0h2m1 0h1m1 0h2m2 0h1m1 0h1m4 0h1m1 0h1m-20 1h2m6 0h2m1 0h1m1 0h2m1 0h3m2 0h1m2 0h1m-29 1h2m1 0h1m2 0h1m1 0h7m1 0h1m2 0h2m2 0h1m1 0h3m-28 1h1m1 0h2m1 0h1m1 0h1m2 0h4m2 0h1m1 0h1m7 0h2m-28 1h1m1 0h1m1 0h3m2 0h2m3 0h4m1 0h5m1 0h1m1 0h2m-28 1h4m2 0h3m1 0h1m1 0h2m1 0h2m1 0h1m1 0h1m-20 1h1m2 0h2m2 0h2m1 0h3m3 0h1m2 0h1m3 0h4m-28 1h1m1 0h1m1 0h1m4 0h2m5 0h1m1 0h5m1 0h1m1 0h1m-22 1h1m1 0h1m2 0h3m3 0h5m1 0h1m3 0h1m-27 1h1m1 0h1m1 0h1m1 0h1m2 0h1m2 0h5m3 0h3m1 0h1m2 0h1m-29 1h1m2 0h1m2 0h1m1 0h1m3 0h1m1 0h1m1 0h2m4 0h3m2 0h2m-26 1h1m5 0h1m2 0h1m1 0h1m2 0h1m2 0h1m1 0h2m3 0h2m-29 1h1m2 0h2m1 0h2m1 0h1m1 0h1m4 0h1m2 0h6m1 0h1m-19 1h2m1 0h1m2 0h3m2 0h2m3 0h1m1 0h3m-29 1h7m2 0h2m1 0h1m5 0h1m1 0h1m1 0h1m1 0h1m2 0h1m-28 1h1m5 0h1m1 0h1m3 0h1m1 0h1m1 0h1m1 0h1m1 0h1m3 0h5m-29 1h1m1 0h3m1 0h1m4 0h1m3 0h3m2 0h5m3 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h2m3 0h1m6 0h6m-28 1h1m1 0h3m1 0h1m2 0h2m9 0h1m3 0h3m1 0h1m-29 1h1m5 0h1m3 0h2m1 0h2m1 0h8m3 0h1m-28 1h7m1 0h1m5 0h2m1 0h2m1 0h1m4 0h1m1 0h1"/></svg></div>
+      <p><b data-en="Scan to open this card" data-ar="امسح الكود لفتح الكارت">Scan to open this card</b><span data-en="Point another phone's camera here to keep my details." data-ar="وجّه كاميرا موبايل تاني هنا لتحتفظ ببياناتي.">Point another phone's camera here to keep my details.</span></p>
+    </div>
+  </div>
+
+  <footer>
+    <span class="clock"><i></i><span data-en="Cairo time" data-ar="توقيت القاهرة">Cairo time</span> <span id="clock" dir="ltr">—</span></span>
+    <a href="mailto:contact@hassanlasheen.net" dir="ltr">contact@hassanlasheen.net</a>
+    <span dir="ltr">© 2026 Hassan Lasheen</span>
+  </footer>
+</main>
+
 <script>
-    // Live Clock
-    function updateClock() {
-        let now = new Date();
-        let hours = now.getHours();
-        let minutes = now.getMinutes();
-        let ampm = hours >= 12 ? 'PM' : 'AM';
-        hours = hours % 12 || 12;
-        minutes = minutes.toString().padStart(2, '0');
-        document.getElementById('clock').textContent = `Current Time: ${hours}:${minutes} ${ampm}`;
-    }
-    setInterval(updateClock, 1000);
-    updateClock();
-    // Dark Mode Toggle with Local Storage
-    const themeToggle = document.getElementById('theme-toggle');
-    const body = document.body;
-    themeToggle.addEventListener('change', function() {
-        if (this.checked) {
-            body.classList.add('dark-mode');
-            body.classList.remove('light-mode');
-        } else {
-            body.classList.add('light-mode');
-            body.classList.remove('dark-mode');
-        }
+(function(){
+  var root = document.documentElement;
+  var body = document.body;
+  var langBtn = document.getElementById('langBtn');
+  var themeBtn = document.getElementById('themeBtn');
+  var waLink = document.getElementById('waLink');
+  var mailLink = document.getElementById('mailLink');
+  var store = {
+    get: function(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
+    set: function(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
+  };
+  var WA = {
+    en: 'https://wa.me/201096978258?text=Hi%20Hassan%2C%20I%20have%20a%20project.%20Type%3A%20%E2%80%A6%20Location%3A%20%E2%80%A6%20Approximate%20area%3A%20%E2%80%A6%20Approximate%20budget%3A%20%E2%80%A6',
+    ar: 'https://wa.me/201096978258?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%8A%D8%A7%20%D9%87%D9%86%D8%AF%D8%B3%D8%A9%20%D8%AD%D8%B3%D9%86%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%3A%20%D8%A7%D9%84%D9%86%D9%88%D8%B9%3A%20%E2%80%A6%20%D8%A7%D9%84%D9%85%D9%83%D8%A7%D9%86%3A%20%E2%80%A6%20%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D8%AD%D8%A9%3A%20%E2%80%A6%20%D8%A7%D9%84%D9%85%D9%8A%D8%B2%D8%A7%D9%86%D9%8A%D8%A9%3A%20%E2%80%A6'
+  };
+  var MAIL = {
+    en: 'mailto:contact@hassanlasheen.net?subject=New%20project',
+    ar: 'mailto:contact@hassanlasheen.net?subject=%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D8%AC%D8%AF%D9%8A%D8%AF'
+  };
+  var TITLES = {
+    en: 'Hassan Lasheen — Architect & Interior Designer',
+    ar: 'حسن لاشين — مهندس معماري ومصمم داخلي'
+  };
+  var DESC = {
+    en: 'Hassan Lasheen, architect and interior designer in Cairo and Riyadh. Design and fit-out for apartments, villas and shops, plus Design Scape Library for SketchUp and 3ds Max.',
+    ar: 'حسن لاشين، مهندس معماري ومصمم داخلي في القاهرة والرياض. تصميم وتنفيذ الشقق والفيلات والمحلات، ومكتبة ديزاين سكيب للسكتش أب والثري دي ماكس.'
+  };
+
+  function setLang(lang){
+    var isAr = lang === 'ar';
+    root.lang = lang;
+    root.dir = isAr ? 'rtl' : 'ltr';
+    document.querySelectorAll('[data-en]').forEach(function(el){
+      var v = el.getAttribute('data-' + lang);
+      if (v !== null) el.innerHTML = v;
+      el.setAttribute('dir', isAr ? 'rtl' : 'ltr');
     });
-    // Set initial theme based on user preference or default to light mode
-    if (localStorage.getItem('theme') === 'dark') {
-        themeToggle.checked = true;
-        body.classList.add('dark-mode');
-    } else {
-        body.classList.add('light-mode');
-    }
-    // Save theme preference to localStorage
-    themeToggle.addEventListener('change', function() {
-        localStorage.setItem('theme', this.checked ? 'dark' : 'light');
-    });
-    // QR Code Generation
-    let qr = new QRious({
-        element: document.getElementById('qr-code'),
-        value: "https://www.instagram.com/designscape.art",
-        size: 150,
-        background: 'white',
-        foreground: 'black',
-        level: 'H'
-    });
+    waLink.href = WA[lang];
+    mailLink.href = MAIL[lang];
+    document.title = TITLES[lang];
+    var d = document.querySelector('meta[name="description"]');
+    if (d) d.setAttribute('content', DESC[lang]);
+    langBtn.textContent = isAr ? 'EN' : 'ع';
+    langBtn.setAttribute('aria-label', isAr ? 'Switch to English' : 'Switch to Arabic');
+    store.set('nfc-lang', lang);
+  }
+
+  function setTheme(theme){
+    root.setAttribute('data-theme', theme);
+    var dark = theme === 'dark';
+    document.querySelector('meta[name="theme-color"]').setAttribute('content', dark ? '#1e2416' : '#f4ecdc');
+    document.getElementById('themeIcon').innerHTML = dark
+      ? '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>'
+      : '<circle cx="12" cy="12" r="4.2"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/>';
+    themeBtn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+    store.set('nfc-theme', theme);
+  }
+
+  langBtn.addEventListener('click', function(){
+    setLang(root.lang === 'ar' ? 'en' : 'ar');
+  });
+  themeBtn.addEventListener('click', function(){
+    setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+
+  var clockEl = document.getElementById('clock');
+  function tick(){
+    try{
+      clockEl.textContent = new Date().toLocaleTimeString('en-GB', {timeZone:'Africa/Cairo', hour:'2-digit', minute:'2-digit'});
+    }catch(e){ clockEl.textContent = ''; }
+  }
+  tick(); setInterval(tick, 30000);
+
+  setLang(store.get('nfc-lang') === 'ar' ? 'ar' : 'en');
+  setTheme(store.get('nfc-theme') === 'dark' ? 'dark' : 'light');
+})();
 </script>
 </body>
 </html>
-
