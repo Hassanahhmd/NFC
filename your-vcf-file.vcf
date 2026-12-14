@@ -1,10 +1,13 @@
 BEGIN:VCARD
 VERSION:3.0
-FN:Hassan Ahmed
-N:Ahmed;Hassan;;;
-TITLE:Architecture Engineer | Interior Designer
-TEL;TYPE=mobile:+201096978258
-EMAIL:Hassan.A.Lasheen@gmail.com
-URL:https://www.instagram.com/designscape.art
-ADR;TYPE=WORK:;;Cairo, Egypt
+N:Lasheen;Hassan;;;
+FN:Hassan Lasheen
+ORG:Design Scape
+TITLE:Architect & Interior Designer
+TEL;TYPE=CELL:+201096978258
+EMAIL;TYPE=INTERNET,HOME:contact@hassanlasheen.net
+URL:https://hassanlasheen.net/
+URL:https://www.behance.net/Hassan_ahhmd
+ADR;TYPE=WORK:;;Cairo;;;Egypt
+NOTE:Architect & interior designer - Cairo and Riyadh. Portfolio: hassanlasheen.net
 END:VCARD
