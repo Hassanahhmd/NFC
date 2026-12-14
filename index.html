@@ -249,6 +249,59 @@
   .clock{display:inline-flex;align-items:center;gap:6px}
   .clock i{width:6px;height:6px;border-radius:50%;background:var(--terra)}
 
+  /* ---------- services line ---------- */
+  .services{
+    margin:7px 22px 0;font-size:12px;line-height:1.5;font-weight:500;
+    color:var(--olive);letter-spacing:.02em;
+  }
+  [dir="rtl"] .services{letter-spacing:0}
+
+  /* ---------- work strip ---------- */
+  .seeall{
+    font-size:11.5px;font-weight:600;color:var(--olive);text-decoration:none;
+    border-bottom:1px solid transparent;padding-bottom:1px;
+  }
+  .seeall:hover{border-bottom-color:var(--olive)}
+  .seeall:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
+  .strip{
+    display:flex;gap:9px;overflow-x:auto;padding:2px 0 3px;
+    scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none;
+  }
+  .strip::-webkit-scrollbar{display:none}
+  .thumb{
+    flex:0 0 auto;width:128px;border-radius:13px;overflow:hidden;display:block;
+    border:1px solid var(--line);background:var(--surface2);
+    scroll-snap-align:start;box-shadow:0 8px 18px rgba(63,71,34,.10);
+    transition:transform .18s ease,box-shadow .18s ease;
+  }
+  .thumb img{display:block;width:100%;height:96px;object-fit:cover}
+  .thumb:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(63,71,34,.16)}
+  .thumb:focus-visible{outline:2px solid var(--terra);outline-offset:2px}
+
+  /* ---------- tail mini actions ---------- */
+  .minis{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+  .mini{
+    display:inline-flex;align-items:center;justify-content:center;gap:7px;
+    padding:12px 8px;border-radius:13px;border:1px solid var(--line);
+    background:var(--surface2);color:var(--text);text-decoration:none;
+    font-family:inherit;font-size:12.5px;font-weight:600;cursor:pointer;
+    transition:background .16s ease,transform .16s ease;
+  }
+  .mini:hover{background:var(--olive-soft);transform:translateY(-1px)}
+  .mini:focus-visible{outline:2px solid var(--terra);outline-offset:2px}
+  .mini svg{width:16px;height:16px;flex:none}
+
+  /* ---------- toast ---------- */
+  .toast{
+    position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);
+    background:var(--olive-deep);color:#f4ecdc;font-size:12.5px;font-weight:600;
+    padding:10px 16px;border-radius:999px;opacity:0;pointer-events:none;
+    transition:opacity .2s ease,transform .2s ease;z-index:50;
+    box-shadow:0 12px 30px rgba(0,0,0,.24);max-width:88vw;text-align:center;
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
   .fade{animation:up .55s cubic-bezier(.22,1,.36,1)}
   @keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
   @media (prefers-reduced-motion:reduce){
@@ -299,17 +352,26 @@
   </nav>
 
   <p class="intro fade d3" data-en="Design and fit-out for apartments, villas and shops, from the first line to the keys." data-ar="تصميم وتنفيذ الشقق والفيلات والمحلات، من أول خط لآخر مفتاح.">Design and fit-out for apartments, villas and shops, from the first line to the keys.</p>
+  <p class="services fade d3" data-en="Interior design · Fit-out &amp; execution · 3D visualization" data-ar="تصميم داخلي · تنفيذ وتشطيب · إظهار معماري">Interior design · Fit-out &amp; execution · 3D visualization</p>
 
   <section class="group">
     <div class="glabel">
       <h2 data-en="Work" data-ar="أعمالي">Work</h2>
+      <a class="seeall" data-proj="" href="https://hassanahhmd.github.io/Architecture1/en/projects/" target="_blank" rel="noopener" data-en="See all" data-ar="الكل">See all</a>
+    </div>
+    <div class="strip">
+      <a class="thumb" data-proj="retail-mivida" href="https://hassanahhmd.github.io/Architecture1/en/projects/retail-mivida/" target="_blank" rel="noopener"><img src="https://hassanahhmd.github.io/Architecture1/images/projects/thumbs/mivida-entrance.webp" alt="Mivida retail store: entrance with backlit onyx bench" width="640" height="501" loading="lazy" decoding="async"></a>
+      <a class="thumb" data-proj="double-height-reception" href="https://hassanahhmd.github.io/Architecture1/en/projects/double-height-reception/" target="_blank" rel="noopener"><img src="https://hassanahhmd.github.io/Architecture1/images/projects/thumbs/double-height-reception.webp" alt="Palatial double-height reception with a tree mural" width="640" height="501" loading="lazy" decoding="async"></a>
+      <a class="thumb" data-proj="majles" href="https://hassanahhmd.github.io/Architecture1/en/projects/majles/" target="_blank" rel="noopener"><img src="https://hassanahhmd.github.io/Architecture1/images/projects/thumbs/majles-luxury.webp" alt="Contemporary luxury majles with marble walls" width="640" height="501" loading="lazy" decoding="async"></a>
+      <a class="thumb" data-proj="store" href="https://hassanahhmd.github.io/Architecture1/en/projects/store/" target="_blank" rel="noopener"><img src="https://hassanahhmd.github.io/Architecture1/images/projects/thumbs/jewelry-store-1.webp" alt="Luxury jewelry and diamond showroom" width="640" height="501" loading="lazy" decoding="async"></a>
+      <a class="thumb" data-proj="facade" href="https://hassanahhmd.github.io/Architecture1/en/projects/facade/" target="_blank" rel="noopener"><img src="https://hassanahhmd.github.io/Architecture1/images/projects/thumbs/neoclassical-building-detail.webp" alt="Royal neoclassical residential building facade" width="640" height="501" loading="lazy" decoding="async"></a>
     </div>
     <div class="rows">
       <a class="row" href="https://hassanlasheen.net/" target="_blank" rel="noopener">
         <span class="rtext"><b data-en="Portfolio" data-ar="البورتفوليو">Portfolio</b><small><span dir="ltr">hassanlasheen.net</span></small></span>
         <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
       </a>
-      <a class="row" href="https://hassanahhmd.github.io/Architecture1/en/projects/" target="_blank" rel="noopener">
+      <a class="row" data-proj="" href="https://hassanahhmd.github.io/Architecture1/en/projects/" target="_blank" rel="noopener">
         <span class="rtext"><b data-en="Projects &amp; 3D tours" data-ar="المشاريع والجولات">Projects &amp; 3D tours</b><small data-en="Villa tour · cost estimator" data-ar="جولة فيلا · حاسبة تكلفة">Villa tour · cost estimator</small></span>
         <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
       </a>
@@ -366,6 +428,16 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v11m0 0 4-4m-4 4-4-4"/><path d="M4 16.5v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
       <span data-en="Save contact" data-ar="احفظ جهة الاتصال">Save contact</span>
     </a>
+    <div class="minis">
+      <a class="mini" href="https://ipn.eg/S/hassan.a.lasheen/instapay/0QzNyE" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12.5" rx="3"/><path d="M2.5 10.5h19"/><path d="M6.5 14.5h3"/></svg>
+        <span data-en="InstaPay" data-ar="إنستاباي">InstaPay</span>
+      </a>
+      <button class="mini" id="shareBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v11"/><path d="m8 7.5 4-4 4 4"/><path d="M5 13.5v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>
+        <span data-en="Share card" data-ar="شارك الكارت">Share card</span>
+      </button>
+    </div>
     <div class="qrbox">
       <div class="qr" aria-hidden="true"><svg style="width:100%;height:100%;display:block" viewBox="0 0 29 29" xmlns="http://www.w3.org/2000/svg"><path shape-rendering="crispEdges" stroke-width="1" stroke="#3f4722" d="M0 0.5h7m4 0h1m2 0h1m4 0h1m2 0h7m-29 1h1m5 0h1m2 0h1m1 0h1m4 0h3m1 0h1m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m2 0h2m3 0h2m1 0h2m3 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h1m4 0h1m3 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m7 0h2m3 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h1m1 0h1m1 0h1m2 0h1m3 0h1m2 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-20 1h3m1 0h1m1 0h3m1 0h2m-21 1h1m2 0h1m1 0h2m1 0h1m1 0h2m2 0h1m1 0h1m4 0h1m1 0h1m-20 1h2m6 0h2m1 0h1m1 0h2m1 0h3m2 0h1m2 0h1m-29 1h2m1 0h1m2 0h1m1 0h7m1 0h1m2 0h2m2 0h1m1 0h3m-28 1h1m1 0h2m1 0h1m1 0h1m2 0h4m2 0h1m1 0h1m7 0h2m-28 1h1m1 0h1m1 0h3m2 0h2m3 0h4m1 0h5m1 0h1m1 0h2m-28 1h4m2 0h3m1 0h1m1 0h2m1 0h2m1 0h1m1 0h1m-20 1h1m2 0h2m2 0h2m1 0h3m3 0h1m2 0h1m3 0h4m-28 1h1m1 0h1m1 0h1m4 0h2m5 0h1m1 0h5m1 0h1m1 0h1m-22 1h1m1 0h1m2 0h3m3 0h5m1 0h1m3 0h1m-27 1h1m1 0h1m1 0h1m1 0h1m2 0h1m2 0h5m3 0h3m1 0h1m2 0h1m-29 1h1m2 0h1m2 0h1m1 0h1m3 0h1m1 0h1m1 0h2m4 0h3m2 0h2m-26 1h1m5 0h1m2 0h1m1 0h1m2 0h1m2 0h1m1 0h2m3 0h2m-29 1h1m2 0h2m1 0h2m1 0h1m1 0h1m4 0h1m2 0h6m1 0h1m-19 1h2m1 0h1m2 0h3m2 0h2m3 0h1m1 0h3m-29 1h7m2 0h2m1 0h1m5 0h1m1 0h1m1 0h1m1 0h1m2 0h1m-28 1h1m5 0h1m1 0h1m3 0h1m1 0h1m1 0h1m1 0h1m1 0h1m3 0h5m-29 1h1m1 0h3m1 0h1m4 0h1m3 0h3m2 0h5m3 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h2m3 0h1m6 0h6m-28 1h1m1 0h3m1 0h1m2 0h2m9 0h1m3 0h3m1 0h1m-29 1h1m5 0h1m3 0h2m1 0h2m1 0h8m3 0h1m-28 1h7m1 0h1m5 0h2m1 0h2m1 0h1m4 0h1m1 0h1"/></svg></div>
       <p><b data-en="Scan to open this card" data-ar="امسح الكود لفتح الكارت">Scan to open this card</b><span data-en="Point another phone's camera here to keep my details." data-ar="وجّه كاميرا موبايل تاني هنا لتحتفظ ببياناتي.">Point another phone's camera here to keep my details.</span></p>
@@ -378,6 +450,7 @@
     <span dir="ltr">© 2026 Hassan Lasheen</span>
   </footer>
 </main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 (function(){
@@ -424,6 +497,7 @@
     if (d) d.setAttribute('content', DESC[lang]);
     langBtn.textContent = isAr ? 'EN' : 'ع';
     langBtn.setAttribute('aria-label', isAr ? 'Switch to English' : 'Switch to Arabic');
+    setProjectLinks(lang);
     store.set('nfc-lang', lang);
   }
 
@@ -444,6 +518,66 @@
   themeBtn.addEventListener('click', function(){
     setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
   });
+
+  var shareBtn = document.getElementById('shareBtn');
+  var toastEl = document.getElementById('toast');
+  var toastTimer;
+  var CARD_URL = 'https://hassanahhmd.github.io/NFC/';
+  var SHARE = {
+    en: {title: 'Hassan Lasheen — Architect & Interior Designer', text: 'Hassan Lasheen, architect and interior designer, Cairo · Riyadh.', copied: 'Link copied'},
+    ar: {title: 'حسن لاشين — مهندس معماري ومصمم داخلي', text: 'حسن لاشين، مهندس معماري ومصمم داخلي، القاهرة · الرياض.', copied: 'تم نسخ اللينك'}
+  };
+
+  function flash(msg){
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.className = 'toast on';
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.className = 'toast'; }, 1900);
+  }
+
+  function copyCardLink(lang){
+    function fallback(){
+      var t = document.createElement('textarea');
+      t.value = CARD_URL;
+      t.setAttribute('readonly', '');
+      t.style.position = 'fixed';
+      t.style.top = '-100px';
+      document.body.appendChild(t);
+      t.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch(e){}
+      document.body.removeChild(t);
+      flash(ok ? SHARE[lang].copied : CARD_URL);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(CARD_URL).then(function(){ flash(SHARE[lang].copied); }, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  if (shareBtn){
+    shareBtn.addEventListener('click', function(){
+      var lang = root.lang === 'ar' ? 'ar' : 'en';
+      var data = {title: SHARE[lang].title, text: SHARE[lang].text, url: CARD_URL};
+      if (navigator.share){
+        navigator.share(data).catch(function(err){
+          if (err && err.name === 'AbortError') return;
+          copyCardLink(lang);
+        });
+      } else {
+        copyCardLink(lang);
+      }
+    });
+  }
+
+  function setProjectLinks(lang){
+    document.querySelectorAll('a[data-proj]').forEach(function(a){
+      var slug = a.getAttribute('data-proj');
+      a.href = 'https://hassanahhmd.github.io/Architecture1/' + lang + '/projects/' + (slug ? slug + '/' : '');
+    });
+  }
 
   var clockEl = document.getElementById('clock');
   function tick(){
