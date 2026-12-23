@@ -309,6 +309,7 @@
     *{transition:none!important}
   }
 </style>
+<link rel="stylesheet" href="fx.css">
 </head>
 <body>
 <main class="card">
@@ -331,8 +332,15 @@
       <span class="status"><i></i><span data-en="Open to new projects" data-ar="متاح لمشاريع جديدة">Open to new projects</span></span>
     </div>
 
-    <div class="arch fade d1">
+    <div class="stage">
+      <svg class="draft" viewBox="0 0 276 316" aria-hidden="true">
+        <path class="d-arch" pathLength="1" d="M13 316V138a125 125 0 0 1 250 0v178"/>
+        <path class="d-dim" pathLength="1" d="M2 316V20M274 316V20M13 4h250"/>
+        <path class="d-tick" pathLength="1" d="M13 0v9M263 0v9M0 20h8M268 20h8M134 138h8M138 134v8"/>
+      </svg>
+      <div class="arch fade d1">
       <img src="portrait-arch.svg" width="236" height="298" alt="Hassan Lasheen">
+    </div>
     </div>
   </header>
 
@@ -354,24 +362,47 @@
   <p class="intro fade d3" data-en="Design and fit-out for apartments, villas and shops, from the first line to the keys." data-ar="تصميم وتنفيذ الشقق والفيلات والمحلات، من أول خط لآخر مفتاح.">Design and fit-out for apartments, villas and shops, from the first line to the keys.</p>
   <p class="services fade d3" data-en="Interior design · Fit-out &amp; execution · 3D visualization" data-ar="تصميم داخلي · تنفيذ وتشطيب · إظهار معماري">Interior design · Fit-out &amp; execution · 3D visualization</p>
 
+  <section class="lk" aria-labelledby="lkTitle">
+    <div class="glabel">
+      <h2 id="lkTitle" data-en="From the first line to the keys" data-ar="من أول خط لآخر مفتاح">From the first line to the keys</h2>
+      <span data-en="drag" data-ar="اسحب">drag</span>
+    </div>
+    <div class="lk-frame" dir="ltr">
+      <canvas width="640" height="501" aria-hidden="true"></canvas>
+      <img alt="" width="640" height="501">
+      <div class="lk-bar" aria-hidden="true"></div>
+      <input class="lk-range" type="range" min="0" max="100" value="55" aria-label="Reveal the finished design over its line drawing">
+    </div>
+    <div class="lk-tabs">
+      <button type="button" aria-pressed="true" aria-label="Mivida retail store"></button>
+      <button type="button" aria-pressed="false" aria-label="Double-height reception"></button>
+      <button type="button" aria-pressed="false" aria-label="Luxury majles"></button>
+    </div>
+  </section>
+
   <section class="group">
     <div class="glabel">
       <h2 data-en="Work" data-ar="أعمالي">Work</h2>
-      <a class="seeall" data-proj="" href="https://hassanahhmd.github.io/Architecture1/en/projects/" target="_blank" rel="noopener" data-en="See all" data-ar="الكل">See all</a>
+      <a class="seeall" data-proj="" href="https://studio.hassanlasheen.net/en/projects/" target="_blank" rel="noopener" data-en="See all" data-ar="الكل">See all</a>
     </div>
     <div class="strip">
-      <a class="thumb" data-proj="retail-mivida" href="https://hassanahhmd.github.io/Architecture1/en/projects/retail-mivida/" target="_blank" rel="noopener"><img src="https://hassanahhmd.github.io/Architecture1/images/projects/thumbs/mivida-entrance.webp" alt="Mivida retail store: entrance with backlit onyx bench" width="640" height="501" loading="lazy" decoding="async"></a>
-      <a class="thumb" data-proj="double-height-reception" href="https://hassanahhmd.github.io/Architecture1/en/projects/double-height-reception/" target="_blank" rel="noopener"><img src="https://hassanahhmd.github.io/Architecture1/images/projects/thumbs/double-height-reception.webp" alt="Palatial double-height reception with a tree mural" width="640" height="501" loading="lazy" decoding="async"></a>
-      <a class="thumb" data-proj="majles" href="https://hassanahhmd.github.io/Architecture1/en/projects/majles/" target="_blank" rel="noopener"><img src="https://hassanahhmd.github.io/Architecture1/images/projects/thumbs/majles-luxury.webp" alt="Contemporary luxury majles with marble walls" width="640" height="501" loading="lazy" decoding="async"></a>
-      <a class="thumb" data-proj="store" href="https://hassanahhmd.github.io/Architecture1/en/projects/store/" target="_blank" rel="noopener"><img src="https://hassanahhmd.github.io/Architecture1/images/projects/thumbs/jewelry-store-1.webp" alt="Luxury jewelry and diamond showroom" width="640" height="501" loading="lazy" decoding="async"></a>
-      <a class="thumb" data-proj="facade" href="https://hassanahhmd.github.io/Architecture1/en/projects/facade/" target="_blank" rel="noopener"><img src="https://hassanahhmd.github.io/Architecture1/images/projects/thumbs/neoclassical-building-detail.webp" alt="Royal neoclassical residential building facade" width="640" height="501" loading="lazy" decoding="async"></a>
+      <a class="thumb" data-proj="neoclassical-apartment" href="https://studio.hassanlasheen.net/en/projects/neoclassical-apartment/" target="_blank" rel="noopener"><img src="https://studio.hassanlasheen.net/images/projects/w256/mountain-view-reception-window.webp" alt="Mountain View Hyde Park apartment: reception" width="256" height="200" loading="lazy" decoding="async"></a>
+      <a class="thumb" data-proj="neoclassical-apartment" href="https://studio.hassanlasheen.net/en/projects/neoclassical-apartment/" target="_blank" rel="noopener"><img src="https://studio.hassanlasheen.net/images/projects/w256/mountain-view-reception-wall.webp" alt="Mountain View Hyde Park apartment: reception wall" width="256" height="200" loading="lazy" decoding="async"></a>
+      <a class="thumb" data-proj="neoclassical-apartment" href="https://studio.hassanlasheen.net/en/projects/neoclassical-apartment/" target="_blank" rel="noopener"><img src="https://studio.hassanlasheen.net/images/projects/w256/mountain-view-kitchen.webp" alt="Mountain View Hyde Park apartment: kitchen" width="256" height="200" loading="lazy" decoding="async"></a>
+      <a class="thumb" data-proj="neoclassical-apartment" href="https://studio.hassanlasheen.net/en/projects/neoclassical-apartment/" target="_blank" rel="noopener"><img src="https://studio.hassanlasheen.net/images/projects/w256/mountain-view-stair.webp" alt="Mountain View Hyde Park apartment: stair" width="256" height="200" loading="lazy" decoding="async"></a>
+      <a class="thumb" data-proj="neoclassical-apartment" href="https://studio.hassanlasheen.net/en/projects/neoclassical-apartment/" target="_blank" rel="noopener"><img src="https://studio.hassanlasheen.net/images/projects/w256/mountain-view-roof-pergola-night.webp" alt="Mountain View Hyde Park apartment: roof at night" width="256" height="200" loading="lazy" decoding="async"></a>
+      <a class="thumb" data-proj="retail-mivida" href="https://studio.hassanlasheen.net/en/projects/retail-mivida/" target="_blank" rel="noopener"><img src="https://studio.hassanlasheen.net/images/projects/w256/mivida-entrance.webp" alt="Mivida retail store: entrance with backlit onyx bench" width="640" height="501" loading="lazy" decoding="async"></a>
+      <a class="thumb" data-proj="double-height-reception" href="https://studio.hassanlasheen.net/en/projects/double-height-reception/" target="_blank" rel="noopener"><img src="https://studio.hassanlasheen.net/images/projects/w256/double-height-reception.webp" alt="Palatial double-height reception with a tree mural" width="640" height="501" loading="lazy" decoding="async"></a>
+      <a class="thumb" data-proj="majles" href="https://studio.hassanlasheen.net/en/projects/majles/" target="_blank" rel="noopener"><img src="https://studio.hassanlasheen.net/images/projects/w256/majles-luxury.webp" alt="Contemporary luxury majles with marble walls" width="640" height="501" loading="lazy" decoding="async"></a>
+      <a class="thumb" data-proj="store" href="https://studio.hassanlasheen.net/en/projects/store/" target="_blank" rel="noopener"><img src="https://studio.hassanlasheen.net/images/projects/w256/jewelry-store-1.webp" alt="Luxury jewelry and diamond showroom" width="640" height="501" loading="lazy" decoding="async"></a>
+      <a class="thumb" data-proj="facade" href="https://studio.hassanlasheen.net/en/projects/facade/" target="_blank" rel="noopener"><img src="https://studio.hassanlasheen.net/images/projects/w256/neoclassical-building-detail.webp" alt="Royal neoclassical residential building facade" width="640" height="501" loading="lazy" decoding="async"></a>
     </div>
     <div class="rows">
       <a class="row" href="https://hassanlasheen.net/" target="_blank" rel="noopener">
         <span class="rtext"><b data-en="Portfolio" data-ar="البورتفوليو">Portfolio</b><small><span dir="ltr">hassanlasheen.net</span></small></span>
         <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
       </a>
-      <a class="row" data-proj="" href="https://hassanahhmd.github.io/Architecture1/en/projects/" target="_blank" rel="noopener">
+      <a class="row" data-proj="" href="https://studio.hassanlasheen.net/en/projects/" target="_blank" rel="noopener">
         <span class="rtext"><b data-en="Projects &amp; 3D tours" data-ar="المشاريع والجولات">Projects &amp; 3D tours</b><small data-en="Villa tour · cost estimator" data-ar="جولة فيلا · حاسبة تكلفة">Villa tour · cost estimator</small></span>
         <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
       </a>
@@ -439,7 +470,7 @@
       </button>
     </div>
     <div class="qrbox">
-      <div class="qr" aria-hidden="true"><svg style="width:100%;height:100%;display:block" viewBox="0 0 29 29" xmlns="http://www.w3.org/2000/svg"><path shape-rendering="crispEdges" stroke-width="1" stroke="#3f4722" d="M0 0.5h7m4 0h1m2 0h1m4 0h1m2 0h7m-29 1h1m5 0h1m2 0h1m1 0h1m4 0h3m1 0h1m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m2 0h2m3 0h2m1 0h2m3 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h1m4 0h1m3 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m7 0h2m3 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h1m1 0h1m1 0h1m2 0h1m3 0h1m2 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-20 1h3m1 0h1m1 0h3m1 0h2m-21 1h1m2 0h1m1 0h2m1 0h1m1 0h2m2 0h1m1 0h1m4 0h1m1 0h1m-20 1h2m6 0h2m1 0h1m1 0h2m1 0h3m2 0h1m2 0h1m-29 1h2m1 0h1m2 0h1m1 0h7m1 0h1m2 0h2m2 0h1m1 0h3m-28 1h1m1 0h2m1 0h1m1 0h1m2 0h4m2 0h1m1 0h1m7 0h2m-28 1h1m1 0h1m1 0h3m2 0h2m3 0h4m1 0h5m1 0h1m1 0h2m-28 1h4m2 0h3m1 0h1m1 0h2m1 0h2m1 0h1m1 0h1m-20 1h1m2 0h2m2 0h2m1 0h3m3 0h1m2 0h1m3 0h4m-28 1h1m1 0h1m1 0h1m4 0h2m5 0h1m1 0h5m1 0h1m1 0h1m-22 1h1m1 0h1m2 0h3m3 0h5m1 0h1m3 0h1m-27 1h1m1 0h1m1 0h1m1 0h1m2 0h1m2 0h5m3 0h3m1 0h1m2 0h1m-29 1h1m2 0h1m2 0h1m1 0h1m3 0h1m1 0h1m1 0h2m4 0h3m2 0h2m-26 1h1m5 0h1m2 0h1m1 0h1m2 0h1m2 0h1m1 0h2m3 0h2m-29 1h1m2 0h2m1 0h2m1 0h1m1 0h1m4 0h1m2 0h6m1 0h1m-19 1h2m1 0h1m2 0h3m2 0h2m3 0h1m1 0h3m-29 1h7m2 0h2m1 0h1m5 0h1m1 0h1m1 0h1m1 0h1m2 0h1m-28 1h1m5 0h1m1 0h1m3 0h1m1 0h1m1 0h1m1 0h1m1 0h1m3 0h5m-29 1h1m1 0h3m1 0h1m4 0h1m3 0h3m2 0h5m3 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h2m3 0h1m6 0h6m-28 1h1m1 0h3m1 0h1m2 0h2m9 0h1m3 0h3m1 0h1m-29 1h1m5 0h1m3 0h2m1 0h2m1 0h8m3 0h1m-28 1h7m1 0h1m5 0h2m1 0h2m1 0h1m4 0h1m1 0h1"/></svg></div>
+      <button class="qr" id="qrBtn" type="button" aria-label="Show the QR code full screen"><svg style="width:100%;height:100%;display:block" viewBox="0 0 29 29" xmlns="http://www.w3.org/2000/svg"><path shape-rendering="crispEdges" stroke-width="1" stroke="#3f4722" d="M0 0.5h7m4 0h1m2 0h1m4 0h1m2 0h7m-29 1h1m5 0h1m2 0h1m1 0h1m4 0h3m1 0h1m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m2 0h2m3 0h2m1 0h2m3 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h1m4 0h1m3 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m7 0h2m3 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h1m1 0h1m1 0h1m2 0h1m3 0h1m2 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-20 1h3m1 0h1m1 0h3m1 0h2m-21 1h1m2 0h1m1 0h2m1 0h1m1 0h2m2 0h1m1 0h1m4 0h1m1 0h1m-20 1h2m6 0h2m1 0h1m1 0h2m1 0h3m2 0h1m2 0h1m-29 1h2m1 0h1m2 0h1m1 0h7m1 0h1m2 0h2m2 0h1m1 0h3m-28 1h1m1 0h2m1 0h1m1 0h1m2 0h4m2 0h1m1 0h1m7 0h2m-28 1h1m1 0h1m1 0h3m2 0h2m3 0h4m1 0h5m1 0h1m1 0h2m-28 1h4m2 0h3m1 0h1m1 0h2m1 0h2m1 0h1m1 0h1m-20 1h1m2 0h2m2 0h2m1 0h3m3 0h1m2 0h1m3 0h4m-28 1h1m1 0h1m1 0h1m4 0h2m5 0h1m1 0h5m1 0h1m1 0h1m-22 1h1m1 0h1m2 0h3m3 0h5m1 0h1m3 0h1m-27 1h1m1 0h1m1 0h1m1 0h1m2 0h1m2 0h5m3 0h3m1 0h1m2 0h1m-29 1h1m2 0h1m2 0h1m1 0h1m3 0h1m1 0h1m1 0h2m4 0h3m2 0h2m-26 1h1m5 0h1m2 0h1m1 0h1m2 0h1m2 0h1m1 0h2m3 0h2m-29 1h1m2 0h2m1 0h2m1 0h1m1 0h1m4 0h1m2 0h6m1 0h1m-19 1h2m1 0h1m2 0h3m2 0h2m3 0h1m1 0h3m-29 1h7m2 0h2m1 0h1m5 0h1m1 0h1m1 0h1m1 0h1m2 0h1m-28 1h1m5 0h1m1 0h1m3 0h1m1 0h1m1 0h1m1 0h1m1 0h1m3 0h5m-29 1h1m1 0h3m1 0h1m4 0h1m3 0h3m2 0h5m3 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h2m3 0h1m6 0h6m-28 1h1m1 0h3m1 0h1m2 0h2m9 0h1m3 0h3m1 0h1m-29 1h1m5 0h1m3 0h2m1 0h2m1 0h8m3 0h1m-28 1h7m1 0h1m5 0h2m1 0h2m1 0h1m4 0h1m1 0h1"/></svg></button>
       <p><b data-en="Scan to open this card" data-ar="امسح الكود لفتح الكارت">Scan to open this card</b><span data-en="Point another phone's camera here to keep my details." data-ar="وجّه كاميرا موبايل تاني هنا لتحتفظ ببياناتي.">Point another phone's camera here to keep my details.</span></p>
     </div>
   </div>
@@ -450,6 +481,7 @@
     <span dir="ltr">© 2026 Hassan Lasheen</span>
   </footer>
 </main>
+<dialog class="qrfull" id="qrFull" aria-label="QR code"></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -575,7 +607,7 @@
   function setProjectLinks(lang){
     document.querySelectorAll('a[data-proj]').forEach(function(a){
       var slug = a.getAttribute('data-proj');
-      a.href = 'https://hassanahhmd.github.io/Architecture1/' + lang + '/projects/' + (slug ? slug + '/' : '');
+      a.href = 'https://studio.hassanlasheen.net/' + lang + '/projects/' + (slug ? slug + '/' : '');
     });
   }
 
@@ -591,5 +623,6 @@
   setTheme(store.get('nfc-theme') === 'dark' ? 'dark' : 'light');
 })();
 </script>
+<script src="fx.js"></script>
 </body>
 </html>

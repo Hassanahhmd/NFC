@@ -1,0 +1,76 @@
+/* "From the first line to the keys": the card is drawn, then built. Only transform, opacity and clip-path move. */
+h1{text-wrap:balance}
+.intro,.note{text-wrap:pretty}
+#clock{font-variant-numeric:tabular-nums}
+
+/* ---------- blueprint grid + drawn arch ---------- */
+.hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(244,236,220,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(244,236,220,.09) 1px,transparent 1px);
+  background-size:22px 22px;
+  -webkit-mask-image:linear-gradient(180deg,#000,transparent 85%);mask-image:linear-gradient(180deg,#000,transparent 85%);
+}
+.stage{position:relative;z-index:1;width:276px;margin:0 auto}
+.draft{position:absolute;left:0;top:0;width:276px;height:316px;pointer-events:none;overflow:visible}
+.draft path{fill:none;stroke:rgba(244,236,220,.7);stroke-width:1.2;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.1s cubic-bezier(.65,0,.35,1) forwards}
+.draft .d-arch{stroke:var(--terra)}
+.draft .d-dim{animation-delay:.55s}
+.draft .d-tick{animation-delay:1.1s;animation-duration:.4s}
+@keyframes draw{to{stroke-dashoffset:0}}
+.arch{transform:translate3d(var(--px,0),var(--py,0),0);transition:transform .25s ease-out}
+.arch img{animation:build 1s cubic-bezier(.22,1,.36,1) .7s backwards}
+@keyframes build{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+.status i{position:relative}
+.status i::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid var(--terra);animation:ping 2.4s ease-out infinite}
+@keyframes ping{0%{transform:scale(.6);opacity:1}70%,100%{transform:scale(2);opacity:0}}
+
+/* ---------- line → keys ---------- */
+.lk{padding:20px 18px 0}
+.lk-frame{
+  position:relative;aspect-ratio:640/501;border-radius:var(--radius);overflow:hidden;
+  border:1px solid var(--line);background:#f4ecdc;box-shadow:0 10px 24px rgba(63,71,34,.14);
+}
+.lk-frame canvas,.lk-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lk-frame img{clip-path:inset(0 0 0 var(--cut,55%))}
+.lk-bar{position:absolute;top:0;bottom:0;left:0;width:100%;pointer-events:none;transform:translateX(var(--cut,55%))}
+.lk-bar::before{content:"";position:absolute;top:0;bottom:0;left:-1px;width:2px;background:var(--terra)}
+.lk-bar::after{content:"⟷";position:absolute;top:50%;left:-18px;width:36px;height:36px;margin-top:-18px;border-radius:50%;background:var(--terra);color:#2a1a06;display:grid;place-items:center;font-size:16px;font-weight:700;box-shadow:0 6px 16px rgba(0,0,0,.28)}
+.lk-range{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.lk-frame:focus-within{outline:2px solid var(--terra);outline-offset:2px}
+.lk-tabs{display:flex;gap:8px;margin-top:10px;justify-content:center}
+.lk-tabs button{width:44px;height:28px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+.lk-tabs button::before{content:"";width:22px;height:4px;border-radius:4px;background:var(--line);transition:background-color .2s ease,transform .2s ease}
+.lk-tabs button[aria-pressed="true"]::before{background:var(--terra);transform:scaleX(1.35)}
+.lk-tabs button:focus-visible{outline:2px solid var(--terra)}
+
+/* ---------- reveal on scroll ---------- */
+.rv{opacity:0;transform:translateY(18px)}
+.rv.in{opacity:1;transform:none;transition:opacity .5s ease,transform .6s cubic-bezier(.22,1,.36,1)}
+
+/* ---------- touch feedback ---------- */
+.act:active,.save:active,.mini:active,.thumb:active,.tgl:active{transform:scale(.96)}
+.row .arrow{transition:transform .18s ease}
+.row:hover .arrow,.row:active .arrow{transform:translateX(4px)}
+[dir="rtl"] .row:hover .arrow,[dir="rtl"] .row:active .arrow{transform:translateX(-4px)}
+
+/* ---------- QR, full size ---------- */
+.qrbox button.qr{border:0;cursor:zoom-in;transition:transform .16s ease}
+.qrbox button.qr:active{transform:scale(.96)}
+.qrbox button.qr:focus-visible{outline:2px solid var(--terra);outline-offset:2px}
+.qrfull{border:0;border-radius:24px;padding:22px;background:#fffaf0;width:min(320px,86vw);cursor:zoom-out}
+.qrfull::backdrop{background:rgba(16,20,11,.82)}
+.qrfull svg{display:block;width:100%;height:auto}
+.qrfull[open]{animation:pop .28s cubic-bezier(.22,1,.36,1)}
+@keyframes pop{from{opacity:0;transform:scale(.85)}}
+
+/* ---------- theme wipe ---------- */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){animation:wipe .6s cubic-bezier(.65,0,.35,1)}
+@keyframes wipe{from{clip-path:circle(0 at var(--tx) var(--ty))}to{clip-path:circle(150% at var(--tx) var(--ty))}}
+
+@media (prefers-reduced-motion:reduce){
+  .draft path{animation:none;stroke-dashoffset:0}
+  .arch img,.status i::after,.qrfull[open],::view-transition-new(root){animation:none}
+  .arch{transform:none}
+  .rv{opacity:1;transform:none}
+}
